@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<!-- saved from url=(0033)https://indevverse.neocities.org/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="description" content="IndevVerse">
+	<title>IndevVerse</title>
+	<link rel="icon" href="https://indevverse.neocities.org/gear.webp">
+
+	<style>
+  	.selfie {
+  	display: block;
+  	width: 100%;
+  	max-width: 350px;
+  	height: auto;
+  	margin: 0 auto 12px;
+  	cursor: pointer;
+  	image-rendering: pixelated;
+  }
+		@font-face {
+			font-family: "Minecraft";
+			src: url("./minecraftfont.woff") format("woff");
+		}
+
+		* { box-sizing: border-box; }
+
+		body {
+			font-family: "Minecraft", monospace;
+			background: #222;
+			color: #ddd;
+			margin: 0;
+			line-height: 1.5;
+		}
+
+		body::before {
+			content: "";
+			position: fixed;
+			inset: 0;
+			background: url("assets/dirt.png") repeat;
+			image-rendering: pixelated;
+			filter: brightness(40%);
+			z-index: -1;
+		}
+
+		a { color: #9CCB6C; text-decoration: none; }
+		a:hover { text-decoration: underline; }
+		h1, h2, h3 { color: #fff; font-weight: normal; margin: 0 0 8px; }
+		h2 { font-size: 22px; }
+		h3 { font-size: 18px; }
+		p { margin: 0 0 12px; }
+
+		header {
+			padding: 24px;
+			text-align: center;
+			position: relative;
+			isolation: isolate;
+		}
+
+		header::before {
+			content: "";
+			position: absolute;
+			inset: 0;
+			background: url("assets/stone.png") repeat;
+			image-rendering: pixelated;
+			filter: brightness(40%);
+			z-index: -1;
+		}
+
+		.logo { font-size: 40px; color: #fff; }
+		.logo span { color: #9CCB6C; }
+		.logo:hover { text-decoration: none; }
+
+		nav {
+			display: flex;
+			flex-wrap: wrap;
+			justify-content: center;
+			gap: 24px;
+			padding: 8px;
+			background: #111;
+		}
+
+		main {
+			max-width: 900px;
+			margin: 20px auto;
+			padding: 0 12px;
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) 240px;
+			gap: 16px;
+			align-items: start;
+		}
+
+		.full { grid-column: 1 / -1; }
+
+		.panel {
+			background: #181818;
+			padding: 16px;
+			margin-bottom: 16px;
+			box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+		}
+
+		.hero { text-align: center; margin: 0; }
+		.hero small { display: block; margin-top: 8px; }
+		small, .date { color: #999; font-size: 14px; }
+
+
+		.links { list-style: none; margin: 0; padding: 0; }
+
+		.gallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+		.shot {
+			aspect-ratio: 16 / 9;
+			padding: 0;
+			border: 1px solid #000;
+			background: #333 center / cover;
+			color: #999;
+			font: inherit;
+			cursor: pointer;
+		}
+
+		dialog { background: #181818; color: #ddd; border: 2px solid #000; text-align: center; width: min(90vw, 800px); }
+		dialog::backdrop { background: rgba(0, 0, 0, .8); }
+		dialog .shot { width: 100%; cursor: default; margin-bottom: 8px; background-size: contain; background-repeat: no-repeat; }
+
+		details { margin-bottom: 8px; }
+		summary { cursor: pointer; }
+		details p { padding: 6px 0 0 16px; }
+
+		footer { text-align: center; padding: 16px; color: #999; font-size: 14px; }
+		footer a { margin: 0 8px; }
+
+		@media (max-width: 720px) {
+			main { grid-template-columns: 1fr; }
+		}
+
+		/* ===== TEXTURAS E ESCALA (muda aqui) ===== */
+		:root {
+			--bg-size: 96px;      /* tamanho da terra e da pedra */
+			--cobble-size: 32px;  /* tamanho da cobble */
+			--cobble-dark: .7;    /* 0 = normal, 1 = preto */
+		}
+
+		body { font-size: 11px; }
+		body::before, header::before { background-size: var(--bg-size); }
+
+		.panel, nav, dialog {
+			background:
+				linear-gradient(rgba(0, 0, 0, var(--cobble-dark)), rgba(0, 0, 0, var(--cobble-dark))),
+				url("assets/cobble.png") 0 0 / var(--cobble-size),
+				#181818;
+			image-rendering: pixelated;
+		}
+
+
+		header { padding: 16px; }
+		.logo { font-size: 32px; }
+		h1 { font-size: 22px; }
+		h2 { font-size: 17px; }
+		h3 { font-size: 15px; }
+		small, .date, footer { font-size: 12px; }
+		nav { gap: 18px; padding: 5px; }
+		main { max-width: 760px; margin: 14px auto; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; }
+		.panel { padding: 12px; margin-bottom: 12px; }
+		.hero { margin: 0; }
+
+		@media (max-width: 720px) {
+			main { grid-template-columns: 1fr; }
+		}
+
+		/* ===== BOTÕES ===== */
+		:root {
+			--btn-w: 200px;    /* largura */
+			--btn-h: 40px;     /* altura */
+			--text-nudge: 2px; /* sobe/desce o texto: aumenta para descer */
+		}
+
+		.btn {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			width: var(--btn-w);
+			max-width: 100%;
+			height: var(--btn-h);
+			padding: var(--text-nudge) 0 0;
+			font: inherit;
+			font-size: 16px;
+			line-height: 1;
+			color: #fff;
+			text-shadow: 2px 2px 0 #3f3f3f;
+			cursor: pointer;
+			background: none;
+			/* os cantos ficam a 2x e o meio repete, sem esticar */
+			border: 0 solid transparent;
+			border-width: 6px;
+			border-image: url("assets/button.png") 15% 1.5% fill / 6px round;
+			image-rendering: pixelated;
+		}
+		.btn:hover {
+			color: #ffffa0;
+			text-decoration: none;
+			border-image-source: url("assets/buttonhover.png");
+		}
+
+		/* ===== BLOCOS INTEIROS ===== */
+		/* "round" ajusta ligeiramente cada bloco para caber um número certo */
+		.panel, nav, dialog, header::before, body::before { background-repeat: round; }
+
+		nav {
+			min-height: var(--cobble-size);
+			align-items: center;
+			padding-top: 0;
+			padding-bottom: 0;
+		}
+	</style>
+</head>
+
+<body>
+
+	<header id="top">
+		<a class="logo" href="https://indevverse.neocities.org/#top">Welcome to <span>INDEVVERSE!</span></a>
+	</header>
+
+
+	<main>
+
+		<section class="panel hero full" id="download">
+			<h1>Wait what the hell is this?</h1>
+			<p>IndevVerse is a server for the <a href="https://www.sithgames.com/projects/minecraft/">in-20100223 Multiplayer mod</a>, which has new features like portals, new crafting recipes, and lots more!</p>
+			 <img id="selfie" src="./IndevVerse_files/screenshot1.png" alt="Cool people selfie" class="selfie" onclick="toggleSelfie()">
+			<a class="btn btn-green" href="https://indevverse.neocities.org/#">THIS SITE IS UNFINISHED</a>
+			<small>It's the BIGGEST (and only [that we know of]) Indev server right now!</small>
+		</section>
+
+		<!-- ===== COLUNA PRINCIPAL ===== -->
+		<div>
+			<section class="panel" id="news">
+				<h2>Latest News</h2>
+
+				<!-- Copia um <article> para criar uma notícia nova -->
+				<article class="news">
+					<h3>Indev WEB!</h3>
+					<p class="date">30 December 2026</p>
+					<p>a <a href="https://palsmar.github.io/in-20100223MP-v0.1.7-Rust/">browser port of Minecraft Indev</a> was made based on <a href="https://github.com/Palsmar/in-20100223MP-v0.1.7-Rust">Plasmar's Rust Rewrite</a> of the game! It can't connect to the our server as of now, but we are working on having an easy way to play IndevVerse right on this website!</p>
+				</article>
+				
+				<article class="news">
+					<h3>New Minecraft Indev rewrite in Rust!</h3>
+					<p class="date">29 December 2026</p>
+					<p><a href="https://github.com/Palsmar">Plasmar</a> made a <a href="https://github.com/Palsmar/in-20100223MP-v0.1.7-Rust">full rewrite of Minecraft Indev 2010223 Multiplayer in Rust</a>! A first step to making Indev more accessible and multi-platform!</p>
+				</article>
+
+				<article class="news">
+					<h3>Portals and IndevVerse</h3>
+					<p class="date">28 December 2026</p>
+					<p>With the switch from a singular island to multiple worlds connected with portals, the server is getting rebranded from "The New Island" to "IndevVerse"! The original name was a callback to "The Island Of Hope", which was the only other "big" public Indev server we know of before this one.</p>
+				</article>
+			</section>
+
+			<section class="panel" id="gallery">
+				<h2>Meet the worlds!</h2>
+				<!-- Para pôr uma imagem: style="background-image: url('foto1.png')" e apaga o texto -->
+				<div class="gallery">
+					<button class="shot" aria-label="Screenshot 1" style="background-image: url(&#39;screenshots/lobby.png&#39;)"></button>
+					<button class="shot" aria-label="Screenshot 2" style="background-image: url(&#39;screenshots/hell.png&#39;)"></button>
+					<button class="shot" aria-label="Screenshot 3" style="background-image: url(&#39;screenshots/floating.png&#39;)"></button>
+					<button class="shot" aria-label="Screenshot 4" style="background-image: url(&#39;screenshots/woods.png&#39;)"></button>
+					<button class="shot" aria-label="Screenshot 5" style="background-image: url(&#39;screenshots/mainisland.png&#39;)"></button>
+					<button class="shot" aria-label="Screenshot 6" style="background-image: url(&#39;screenshots/tower.png&#39;)"></button>
+
+				</div>
+			</section>
+
+			<section class="panel" id="faq">
+				<h2>FAQ</h2>
+				<details>
+					<summary>What is IndevVerse?</summary>
+					<p>Explain it here.</p>
+				</details>
+				<details>
+					<summary>test</summary>
+					<p><a href="https://drive.google.com/drive/folders/1HN1pftTpaM0Uu8_hn1aaYGrVUlBAMhhl?usp=sharing"> cool stuff </a></p>
+				</details>
+			</section>
+		</div>
+
+		<!-- ===== BARRA LATERAL ===== -->
+		<aside>
+			<section class="panel">
+				<h2>Server IP</h2>
+				<p id="ip">thenewisland.duckdns.org</p>
+				<button class="btn" id="copy">Copy IP</button>
+			</section>
+
+			<section class="panel">
+				<h2>Links</h2>
+				<ul class="links">
+					<li><a href="https://indevverse.neocities.org/#">Wiki</a></li>
+					<li><a href="https://indevverse.neocities.org/#">YouTube</a></li>
+					<li><a href="https://indevverse.neocities.org/#">GitHub</a></li>
+				</ul>
+			</section>
+		</aside>
+
+	</main>
+
+	<footer>
+		<p><a href="https://indevverse.neocities.org/#">Discord</a> <a href="https://indevverse.neocities.org/#">YouTube</a> <a href="https://indevverse.neocities.org/#top">Back to top</a></p>
+		Not affiliated with Mojang or Microsoft, duh
+	</footer>
+
+	<dialog id="lightbox">
+		<div class="shot" id="big"></div>
+		<form method="dialog"><button class="btn">Close</button></form>
+	</dialog>
+
+	<script>
+  // Selfie slideshow
+  let selfieIndex = 1;
+  
+  function toggleSelfie() {
+  	selfieIndex++;
+  f
+  	if (selfieIndex > 11) {
+  		selfieIndex = 1;
+  	}
+  
+  	document.getElementById("selfie").src =
+  		"screenshots/screenshot" + selfieIndex + ".png";
+  }
+  		// Copiar IP
+  		const copy = document.getElementById("copy");
+  		copy.addEventListener("click", async () => {
+  			try {
+  				await navigator.clipboard.writeText(document.getElementById("ip").textContent);
+  				copy.textContent = "Copied!";
+  			} catch {
+  				copy.textContent = "Couldn't copy";
+  			}
+  			setTimeout(() => copy.textContent = "Copy IP", 1500);
+  		});
+  
+  		// Galeria: abrir imagem em grande
+  		const lightbox = document.getElementById("lightbox");
+  		const big = document.getElementById("big");
+  		document.querySelectorAll(".gallery .shot").forEach(shot => {
+  			shot.addEventListener("click", () => {
+  				big.style.backgroundImage = shot.style.backgroundImage;
+  				big.textContent = shot.textContent;
+  				lightbox.showModal();
+  			});
+  		});
+  		lightbox.addEventListener("click", e => { if (e.target === lightbox) lightbox.close(); });
+
+		document.getElementById("year").textContent = new Date().getFullYear();
+	</script>
+
+
+</body></html>
